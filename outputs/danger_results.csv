@@ -1,0 +1,4 @@
+model,trainAuc,trainBrier,trainLogloss,validationAuc,validationBrier,validationLogloss,testAuc,testBrier,testLogloss
+Always the average,0.5,0.01259,0.06829,0.5,0.01259,0.06829,0.5,0.01205,0.06587
+Zone table,0.76777,0.01214,0.06036,0.75795,0.01215,0.06077,0.7486,0.01168,0.05915
+XGBoost danger model,0.79,0.01193,0.05886,0.76643,0.01201,0.05996,0.76633,0.01155,0.05812
