@@ -1,15 +1,15 @@
-"""
-Every model in the project is scored.
-"""
+"""scoring used by every model, so all numbers are done the same way"""
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, brier_score_loss, log_loss
 
+# log loss breaks at exactly 0 or 1
 EDGE = 1e-6
 
 
 def score(labels, predictions):
+    """auc, brier and log loss"""
     predictions = np.clip(predictions, EDGE, 1 - EDGE)
     result = {}
     result["auc"] = roc_auc_score(labels, predictions)
@@ -33,6 +33,7 @@ def resultsRow(name, trainLabels, trainPredictions, validationLabels, validation
 
 
 def calibration(labels, predictions, bins=10):
+    """mean prediction vs actual rate per bin, for calibration plots"""
     table = pd.DataFrame({"label": labels, "prediction": predictions})
     table["bin"] = pd.qcut(table["prediction"], bins, duplicates="drop")
 
